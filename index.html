@@ -15,6 +15,10 @@
 <meta property="og:image" content="https://chrisli328.github.io/voxel-color/share.jpg">
 <meta property="og:url" content="https://chrisli328.github.io/voxel-color/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<script>
+(function(){var n=document,a=0,d=["card","chip","frame","pill-blue","pill-green","pill-navy","track","tray"],i=function(r,t){setTimeout(t,400*(r+1))};d.forEach(function(r){(function t(e){var o=new Image;o.onload=function(){e&&n.documentElement.style.setProperty("--u-"+r,"url(img/ui/"+r+".png?r="+e+")")},o.onerror=function(){e<4&&i(e,function(){t(e+1)})},o.src="img/ui/"+r+".png"+(e?"?r="+e:"")})(0)}),(function r(t){window.FontFace&&new FontFace("Fredoka","url(fonts/fredoka-latin.woff2"+(t?"?r="+t:"")+")",{weight:"300 700"}).load().then(function(e){n.fonts.add(e)},function(){t<4&&i(t,function(){r(t+1)})})})(0),n.addEventListener("error",function(r){var t=r.target;if(t&&t.tagName==="LINK"&&t.rel==="stylesheet"){var e=+(t.dataset.r||0),o=t.getAttribute("href").split("?")[0];return e>=4?void 0:i(e,function(){var l=t.cloneNode();l.dataset.r=e+1,l.href=o+"?r="+(e+1),t.parentNode.replaceChild(l,t)})}if(!(!t||t.tagName!=="IMG"||!t.getAttribute("src"))){var c=+(t.dataset.r||0),u=t.getAttribute("src").split("?")[0];c>=4||i(c,function(){t.getAttribute("src").split("?")[0]===u&&(t.dataset.r=c+1,t.src=u+"?r="+(c+1))})}},!0);function f(){if(/[?&]dev=1(&|$)/.test(location.search)){var r=n.getElementById("devFillBtn");r&&(r.style.display="")}var t=n.createElement("script");t.type="module",t.src="game.js"+(a?"?r="+a:""),t.onerror=function(){if(t.remove(),++a<5)return i(a,f);var e=n.querySelector("#loading span");e&&(e.textContent="Tap to try again",e.parentNode.onclick=function(){location.reload()})},n.body.appendChild(t)}n.readyState==="loading"?n.addEventListener("DOMContentLoaded",f):f()})();
+</script>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body data-lb="off">
@@ -89,8 +93,5 @@
   <div class="toast" id="toast"></div>
   <div class="loading" id="loading"><img src="./img/ui/logo.png" alt="Voxel Color"><span>Loading…</span></div>
 </div>
-<script>
-(function(){var r=document,a=0,o=function(n,t){setTimeout(t,400*(n+1))};r.addEventListener("error",function(n){var t=n.target;if(!(!t||t.tagName!=="IMG"||!t.getAttribute("src"))){var e=+(t.dataset.r||0),d=t.getAttribute("src").split("?")[0];e>=4||o(e,function(){t.getAttribute("src").split("?")[0]===d&&(t.dataset.r=e+1,t.src=d+"?r="+(e+1))})}},!0);function i(){if(/[?&]dev=1(&|$)/.test(location.search)){var n=r.getElementById("devFillBtn");n&&(n.style.display="")}var t=r.createElement("script");t.type="module",t.src="game.js"+(a?"?r="+a:""),t.onerror=function(){if(t.remove(),++a<5)return o(a,i);var e=r.querySelector("#loading span");e&&(e.textContent="Tap to try again",e.parentNode.onclick=function(){location.reload()})},r.body.appendChild(t)}r.readyState==="loading"?r.addEventListener("DOMContentLoaded",i):i()})();
-</script>
 </body>
 </html>
