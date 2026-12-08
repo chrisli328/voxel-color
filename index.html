@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#62dcfd">
+<link rel="preload" href="./fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voxel Color">
+<title>Voxel Color</title>
+<meta name="description" content="Color by number in 3D. Spin a grey block model, tap or swipe the numbered blocks, and watch it come alive.">
+<meta property="og:title" content="Voxel Color">
+<meta property="og:description" content="Color by number in 3D. Spin a grey block model, tap or swipe the numbered blocks, and watch it come alive.">
+<meta property="og:image" content="https://chrisli328.github.io/voxel-color/share.jpg">
+<meta property="og:url" content="https://chrisli328.github.io/voxel-color/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-lb="off">
+<div id="app">
+  <div class="sky" aria-hidden="true">
+    <div class="rays"></div>
+    <img class="cloud c0" src="./img/ui/cloud-0.png" alt=""><img class="cloud c1" src="./img/ui/cloud-2.png" alt=""><img class="cloud c2" src="./img/ui/cloud-1.png" alt=""><img class="cloud c3" src="./img/ui/cloud-4.png" alt=""><img class="cloud c4" src="./img/ui/cloud-3.png" alt="">
+  </div>
+  <canvas id="stage"></canvas>
+
+    <section id="gallery" class="screen">
+    <header class="g-top">
+      <h1 class="g-title"><img src="./img/ui/logo.png" alt="Voxel Color"></h1>
+    </header>
+    <nav class="g-cats" id="cats"></nav>
+    <div class="g-body" id="gBody">
+      <div class="g-page on" id="pageLib"><div class="g-grid" id="grid"></div><p class="g-foot">More 3D pictures every week</p></div>
+      <div class="g-page" id="pageDaily"></div>
+      <div class="g-page" id="pageWorks"></div>
+    </div>
+    <nav class="g-nav" id="gNav">
+      <button class="on" data-page="pageLib"><img src="./img/ui/tab-lib.png" alt=""><span>Library</span></button>
+      <button data-page="pageDaily"><img src="./img/ui/tab-daily.png" alt=""><span>Daily</span></button>
+      <button data-page="pageWorks"><img src="./img/ui/tab-works.png" alt=""><span>My Works</span></button>
+    </nav>
+  </section>
+
+    <section id="play" class="screen">
+    <header class="p-top">
+      <button class="sq-btn back-btn" id="backBtn" aria-label="Back"><img src="./img/ui/back.png" alt=""></button>
+      <div class="p-prog"><div class="p-track"><i id="progressBar"></i></div><b id="progressPct">0%</b></div>
+      <button class="sq-btn gear-btn" id="gearBtn" aria-label="Settings"><img src="./img/ui/gear.png" alt=""></button>
+      <button class="tool booster hint-btn" data-b="bulb" aria-label="Hint"><img src="./img/ui/b-bulb.png" alt=""></button>
+    </header>
+    <div class="coach" id="coach"></div>
+
+    <div class="tools">
+      <button class="tool" id="undoBtn" aria-label="Undo"><img src="./img/ui/undo.png" alt=""></button>
+      <button class="tool fit-btn" id="fitBtn" aria-label="Show whole picture"><img src="./img/ui/fit.png" alt=""></button>
+      <span class="sp"></span>
+      <button class="tool booster" data-b="brush" aria-label="Brush: color all of this number"><img src="./img/ui/b-brush.png" alt=""></button>
+      <button class="tool booster" data-b="bucket" aria-label="Bucket: fill one area"><img src="./img/ui/b-bucket.png" alt=""></button>
+      <button class="tool booster" data-b="bomb" aria-label="Bomb: fill around a block"><img src="./img/ui/b-bomb.png" alt=""></button>
+    </div>
+    <div class="tray"><div class="palette" id="palette"></div></div>
+  </section>
+
+    <section id="finish" class="screen">
+    <div class="f-head">
+      <h1>Impressive!</h1>
+      <button class="replay" id="replayBtn"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.05-4.95M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to Replay</button>
+      <button class="sq-btn save-btn" id="saveBtn" aria-label="Save picture"><img src="./img/ui/save.png" alt=""></button>
+    </div>
+    <div class="f-like">
+      <div class="f-like-title">YOU MAY ALSO LIKE:</div>
+      <div class="f-like-grid" id="likeGrid"></div>
+      <button class="more-btn" id="moreBtn">More pictures</button>
+    </div>
+  </section>
+
+    <div class="sheet-wrap" id="sheet">
+    <div class="sheet">
+      <h2>Settings</h2>
+      <button class="row-tog" id="magicBtn"><img class="ic" src="./img/ui/knob.png" alt=""><span>Highlight number</span><i class="sw"><img src="./img/ui/knob.png" alt=""></i></button>
+      <button class="row-btn" id="restartBtn">Restart this picture</button>
+      <button class="row-btn dev" id="devFillBtn" style="display:none">Test: fill all but 10 blocks</button>
+      <button class="row-btn close" id="closeSheet">Close</button>
+    </div>
+  </div>
+
+  <canvas id="fx"></canvas>
+  <div class="toast" id="toast"></div>
+  <div class="loading" id="loading"><img src="./img/ui/logo.png" alt="Voxel Color"><span>Loading…</span></div>
+</div>
+<script>
+(function(){var r=document,a=0,o=function(n,t){setTimeout(t,400*(n+1))};r.addEventListener("error",function(n){var t=n.target;if(!(!t||t.tagName!=="IMG"||!t.getAttribute("src"))){var e=+(t.dataset.r||0),d=t.getAttribute("src").split("?")[0];e>=4||o(e,function(){t.getAttribute("src").split("?")[0]===d&&(t.dataset.r=e+1,t.src=d+"?r="+(e+1))})}},!0);function i(){if(/[?&]dev=1(&|$)/.test(location.search)){var n=r.getElementById("devFillBtn");n&&(n.style.display="")}var t=r.createElement("script");t.type="module",t.src="game.js"+(a?"?r="+a:""),t.onerror=function(){if(t.remove(),++a<5)return o(a,i);var e=r.querySelector("#loading span");e&&(e.textContent="Tap to try again",e.parentNode.onclick=function(){location.reload()})},r.body.appendChild(t)}r.readyState==="loading"?r.addEventListener("DOMContentLoaded",i):i()})();
+</script>
+</body>
+</html>
